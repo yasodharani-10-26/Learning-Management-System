@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Represents an online learning course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier of the course" },
+        "title": { "type": "string", "description": "The title of the course" },
+        "description": { "type": "string", "description": "The detailed description of the course" },
+        "category": { "type": "string", "description": "The subject category of the course" },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"], "description": "The difficulty level of the course" },
+        "duration": { "type": "string", "description": "The estimated time to complete the course" },
+        "instructorId": { "type": "string", "description": "The UID of the instructor" },
+        "instructorName": { "type": "string", "description": "The display name of the instructor" },
+        "instructorEmail": { "type": "string", "description": "The email of the instructor" },
+        "coverImage": { "type": "string", "description": "The cover image URL" },
+        "lessonsCount": { "type": "number", "description": "Number of lessons in the course" },
+        "lessons": {
+          "type": "array",
+          "description": "The lessons of this course"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the course was created" }
+      },
+      "required": ["id", "title", "description", "category", "difficulty", "duration", "instructorId", "instructorName", "createdAt"]
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "Tracks a student's enrollment and progress in a course",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "description": "The course ID" },
+        "courseTitle": { "type": "string", "description": "The course title cached for analytics" },
+        "completedLessons": { "type": "array", "description": "List of completed lesson IDs" },
+        "progressPercent": { "type": "number", "description": "The percentage progress (0 to 100)" },
+        "quizScores": { "type": "object", "description": "Quiz scores mapping lessonId to percentage score" },
+        "completed": { "type": "boolean", "description": "Whether the course is fully completed" },
+        "lastAccessedAt": { "type": "string", "format": "date-time", "description": "The last time the student accessed the course" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "When the course was fully completed" }
+      },
+      "required": ["courseId", "completedLessons", "progressPercent", "completed", "lastAccessedAt"]
+    },
+    "UserProfilePublic": {
+      "title": "UserProfilePublic",
+      "description": "Publicly accessible profile information for a user",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "The display name of the user" },
+        "role": { "type": "string", "enum": ["Student", "Instructor"], "description": "The system role of the user" },
+        "avatarUrl": { "type": "string", "description": "The avatar image URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user registered" }
+      },
+      "required": ["displayName", "role", "createdAt"]
+    },
+    "UserProfilePrivate": {
+      "title": "UserProfilePrivate",
+      "description": "Private profile information (PII) of a user",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "The electric mail address of the user" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user registered" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Collection of all courses available in the LMS"
+    },
+    "/users/{userId}/progress/{courseId}": {
+      "schema": "Progress",
+      "description": "Enrollment and progress logs mapped to students"
+    },
+    "/users/{userId}/profile/public": {
+      "schema": "UserProfilePublic",
+      "description": "Public profiles including student/instructor roles"
+    },
+    "/users/{userId}/profile/private": {
+      "schema": "UserProfilePrivate",
+      "description": "Private profiles containing user contact details"
+    }
+  }
+}

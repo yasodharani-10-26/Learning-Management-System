@@ -1,0 +1,6 @@
+{
+  "name": "Learning Management System",
+  "description": "An online learning management system (LMS) with full course exploration, interactive lessons, progress tracking, user role management, student dashboards, and a Gemini-powered tutor/quiz assistant",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
